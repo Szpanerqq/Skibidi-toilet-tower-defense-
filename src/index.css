@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: none;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-stroke {
+  -webkit-text-stroke: 2px #0f172a;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(15, 23, 42, 0.85);
+}
+
+.hud-stroke-sm {
+  -webkit-text-stroke: 1.5px #0f172a;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(15, 23, 42, 0.85);
+}
+
+.hud-stroke-lg {
+  -webkit-text-stroke: 3px #0f172a;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(15, 23, 42, 0.9);
+}
+
+.dock-panel {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.dock-panel-hidden {
+  transform: translate(-50%, calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-panel-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes summon-ray-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes summon-ray-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes summon-ring-burst {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes summon-card-pop {
+  0% {
+    transform: scale(0.35) translateY(24px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.07) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes summon-card-flip {
+  0% {
+    transform: perspective(700px) rotateY(90deg) scale(0.7);
+    opacity: 0;
+  }
+  65% {
+    transform: perspective(700px) rotateY(-10deg) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(700px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes summon-particle {
+  0% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes summon-flash {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes summon-shake {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-7px, 4px);
+  }
+  30% {
+    transform: translate(6px, -5px);
+  }
+  45% {
+    transform: translate(-5px, -3px);
+  }
+  60% {
+    transform: translate(5px, 4px);
+  }
+  75% {
+    transform: translate(-3px, 2px);
+  }
+}
+
+@keyframes summon-orb-float {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes summon-rainbow-shift {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.animate-summon-rays {
+  animation: summon-ray-spin 14s linear infinite;
+}
+
+.animate-summon-rays-rev {
+  animation: summon-ray-spin-rev 9s linear infinite;
+}
+
+.animate-summon-ring {
+  animation: summon-ring-burst 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-summon-ring-delay {
+  animation: summon-ring-burst 950ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+  opacity: 0;
+}
+
+.animate-summon-card-pop {
+  animation: summon-card-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-summon-card-flip {
+  animation: summon-card-flip 440ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.animate-summon-particle {
+  animation: summon-particle var(--dur, 900ms) cubic-bezier(0.12, 0.8, 0.25, 1) forwards;
+}
+
+.animate-summon-flash {
+  animation: summon-flash 520ms ease-out forwards;
+}
+
+.animate-summon-shake {
+  animation: summon-shake 420ms ease-out;
+}
+
+.animate-summon-orb {
+  animation: summon-orb-float 550ms ease-in-out infinite;
+}
+
+.animate-summon-rainbow {
+  animation: summon-rainbow-shift 3s linear infinite;
+}
+

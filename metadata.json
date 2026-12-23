@@ -1,0 +1,6 @@
+{
+  "name": "Klocek — Interaktywna Przestrzeń 3D",
+  "description": "Ogromny, ręcznie dopracowany klocek 3D ze schodami, rampą i wyborem materiałów, po którym możesz swobodnie chodzić, biegać i skakać.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
